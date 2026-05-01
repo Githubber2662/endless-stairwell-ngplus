@@ -127,7 +127,7 @@ function exportGame() {
 }
 
 function importGame() {
-  loadgame = JSON.parse(atob(prompt("在这里粘贴你的的存档:")))
+  loadgame = JSON.parse(atob(prompt("Paste your save file here:")))
   if (loadgame && loadgame != null && loadgame != "") {
     reset()
     loadGame(loadgame)
@@ -607,9 +607,9 @@ getTheTime()
 
 setInterval(getTheTime, 1000)
 
-lastTimePlayedUp = Date.now()
+lastTimePlayedUp = performance.now()
 function timePlayedUp() {
-  timePlayedDiff = (Date.now() - lastTimePlayedUp) / 1000
+  timePlayedDiff = (performance.now() - lastTimePlayedUp) / 1000
   game.timePlayed += timePlayedDiff
   timePlayedFloor = Math.floor(game.timePlayed)
   timePlayedHours = Math.floor(timePlayedFloor / 3600)
@@ -768,7 +768,7 @@ function updateSmall() {
 }
 
 
-setInterval(updateSmall, 15)
+setInterval(updateSmall, 1)
 
 function updateSlow() {
   if (game.goldenUpgrades2Bought[2]) {
@@ -1629,62 +1629,9 @@ function battleWin() {
 //Losing the battle
 function battleLose() {
   game.deaths++
-  if (game.deaths > 1) {
-    if (game.currentFloor > 100) { game.xp = game.xp.pow(0.5).ceil() }
-    else if (game.currentFloor > 50) { game.xp = game.xp.div(2.5).ceil() }
-    else { game.xp = game.xp.div(1.5).ceil() }
-  }
-  if (game.deaths == 1) { $("#deathInfo").html("Since this is your first time, you won't be punished. But next time you'll lose XP, so be careful!") }
-  else { $("#deathInfo").html("You've lost some of your XP.<br>This box is way too big for this message.") }
-
-  game.fightingMonster = false
-  game.monsterAttackCooldown = 3
-  game.roomsExplored = 0
-  game.roomsFromStairwell = 0
-  game.returningToStairwell = false
-  game.health = game.maxHealth
-  $("#roomInfo").html("")
-  if (game.altarUpgradesBought[6] == true) {
-    game.energy = 100
-    game.waitingForEnergy = false
-  }
-  else if (game.waitingForEnergy == true) {
-    game.energy = 1
-    game.waitingForEnergy = false
-  }
-  updateInfo()
-  if (game.currentTip == 1) game.currentTip = 3
-  document.getElementById("monsterDiv").style.display = "none"
-  document.getElementById("newRoomButton").style.display = "none"
-  document.getElementById("newRoomButton").disabled = false
-  document.getElementById("toStairwellButton").style.display = "none"
-  document.getElementById("toStairwellButton").disabled = false
-  document.getElementById("floorContentsInfo").style.display = "block"
-  document.getElementById("floorUpButton").style.display = "block"
-  document.getElementById("floorDownButton").style.display = "block"
-  if (game.currentFloor != 498) document.getElementById("enterFloorButton").style.display = "block"
-  document.getElementById("deathDiv").style.display = "block"
-
-  if (game.altarUpgradesBought[4] == true) {
-    document.getElementById("toGroundFloorButton").style.display = "block"
-    document.getElementById("toFloor49Button").style.display = "block"
-    document.getElementById("toFloor99Button").style.display = "block"
-  }
-  if (game.sharkUpgradesBought[2] == true) {
-    document.getElementById("toFloor149Button").style.display = "block"
-  }
-  if (game.combinatorUpgradesBought[2] == true) {
-    document.getElementById("toFloor248Button").style.display = "block"
-  }
-  if (game.combinatorUpgrades2Bought[4] == true) {
-    document.getElementById("toFloor299Button").style.display = "block"
-  }
-  if (game.goldenUpgradesBought[0] == true) {
-    document.getElementById("toFloor351Button").style.display = "block"
-  }
-  if (game.goldenEelDefeated && isFloorAllowed(500)) {
-    document.getElementById("toFloor500Button").style.display = "block"
-  }
+if (game.deaths > 0) { $("#deathInfo").html("You have been HARD RESET!") }
+  reset()
+  save()
 }
 
 function flee() {
