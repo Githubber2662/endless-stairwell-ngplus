@@ -104,7 +104,7 @@ function reset() {
 }
 
 function hardReset() {
-  if (confirm("您确定要重置吗？ 你将失去一切！")) {
+  if (confirm("Don\'t do this！Or else...")) {
     reset()
     save()
     location.reload()
@@ -120,9 +120,9 @@ setInterval(save, 5000)
 function exportGame() {
   save()
   navigator.clipboard.writeText(btoa(JSON.stringify(game))).then(function () {
-    alert("已复制的剪切板!")
+    alert("Copied!")
   }, function () {
-    alert("复制到剪贴板时出错，请重试...")
+    alert("An error occurred while copying to clipboard! Please try again!")
   });
 }
 
